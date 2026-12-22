@@ -1,4 +1,4 @@
-
+from pydantic import BaseModel
 from fastapi import FastAPI
 from services.classification import classify_request
 from services.workflow import process_request
@@ -12,6 +12,9 @@ app = FastAPI(
 )
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
+class RequestInput(BaseModel):
+    message: str
+
 @app.get("/")
 def home():
     return {
@@ -24,12 +27,12 @@ def health_check():
     return {"status": "healthy"}
 
 @app.post("/classify")
-def classify(message: str):
-    return classify_request(message)
+def classify(request: RequestInput):
+    return classify_request(request.message)
 
 @app.post("/process")
-def process(message: str):
-    return process_request(message)
+def process(request: RequestInput):
+    return process_request(request.message)
 
 @app.get("/app")
 def frontend():
