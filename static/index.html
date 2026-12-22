@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PraxisFlow AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>PraxisFlow AI</h1>
+            <p>Intelligente Anfragebearbeitung</p>
+        </header>
+
+        <main>
+            <h2>Neue Anfrage</h2>
+
+            <textarea
+                id="message"
+                placeholder="Nachricht hier eingeben..."
+            ></textarea>
+
+            <button id="processButton" onclick="processRequest()">
+                Anfrage analysieren
+            </button>
+
+            <div id="result"></div>
+        </main>
+
+        <footer>
+            PraxisFlow AI – Demonstrationsprototyp
+        </footer>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+
+</body>
+</html>
